@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AP & TS EAMCET Mock Test Platform</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#1f2937;--muted:#6b7280;--primary:#2563eb;--primary-dark:#1d4ed8;--border:#e5e7eb;--shadow:0 10px 25px rgba(0,0,0,.08);--radius:18px;}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#eef4ff,#f8fbff);color:var(--text)}
+.container{width:min(1100px,92%);margin:24px auto 60px} .hero,.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border)} .hero{padding:28px;display:grid;gap:18px}
+h1,h2,h3{margin:0 0 10px} p{margin:0;line-height:1.6} .tag{display:inline-block;padding:8px 14px;border-radius:999px;background:#dbeafe;color:var(--primary-dark);font-weight:bold;font-size:14px}
+.grid{display:grid;gap:18px} .home-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))} .card{padding:22px} ul{padding-left:18px;margin:8px 0 0;line-height:1.7} .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+button{border:none;border-radius:12px;padding:13px 18px;cursor:pointer;font-weight:bold;font-size:15px;transition:.2s ease} button:hover{transform:translateY(-1px)} .primary{background:var(--primary);color:white} .primary:hover{background:var(--primary-dark)} .secondary{background:#e5edff;color:var(--primary-dark)} .danger{background:#fee2e2;color:#dc2626} .hidden{display:none!important}
+.topbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px} .stat{background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--shadow);border:1px solid var(--border)} .stat small{display:block;color:var(--muted);margin-bottom:6px} .stat strong{font-size:22px}
+.progress-wrap{width:100%;background:#e5e7eb;height:12px;border-radius:999px;overflow:hidden;margin:10px 0 0} .progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#22c55e);transition:width .3s ease} .question-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:12px;color:var(--muted);font-weight:bold} .question-text{font-size:20px;line-height:1.5;margin:18px 0;font-weight:bold} .options{display:grid;gap:12px} .option{border:1px solid var(--border);border-radius:14px;padding:14px 16px;cursor:pointer;background:#fafcff;transition:.2s ease;font-weight:500} .option:hover{border-color:var(--primary);background:#eff6ff} .option.selected{border-color:var(--primary);background:#dbeafe;color:#1e3a8a;font-weight:bold}
+.result-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:16px} .result-box{border-radius:16px;padding:18px;border:1px solid var(--border);background:#fbfdff} .result-box h3{font-size:14px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px} .result-box p{font-size:28px;font-weight:bold} .rank-box{background:linear-gradient(135deg,#eff6ff,#ecfeff);border:2px solid #93c5fd} .score-box{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:2px solid #86efac} .footer-note{margin-top:20px;font-size:14px;color:var(--muted)} .badge-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px} .badge{background:#f3f4f6;color:#374151;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:bold}
+@media (max-width:700px){.question-text{font-size:18px} button{width:100%} .btns{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="container">
+<section id="homeSection" class="hero">
+<span class="tag">AP / TS EAMCET Engineering Pattern Mock Test</span>
+<div><h1>AP & TS EAMCET Mock Test Platform</h1><p>A simple, clean, student-friendly browser-based mock test website for EAMCET practice. This version follows the current engineering-style pattern of <strong>160 objective questions</strong>: <strong>80 Mathematics + 40 Physics + 40 Chemistry</strong>, one mark each, with no negative marking in the mock. This matches the official AP EAPCET 2026 engineering pattern stated in the instruction booklet. citeturn101642search0turn965021view0</p></div>
+<div class="grid home-grid">
+<div class="card"><h2>Before You Start</h2><ul><li>Total Questions: <strong>160</strong></li><li>Subjects: <strong>Mathematics, Physics, Chemistry</strong></li><li>Each question has <strong>4 options</strong></li><li>One question is shown at a time</li><li>Use <strong>Next</strong> and <strong>Previous</strong> buttons to move</li><li>Timer runs in real time</li><li>Questions are shuffled from the question bank on each restart</li><li>Submit when you are done to see score, percentage, and estimated rank</li></ul></div>
+<div class="card"><h2>About This Practice Site</h2><p>This website was created for student practice and understanding. It is a frontend-only learning project and works fully in the browser without any backend.</p><div class="badge-list"><span class="badge">Single HTML File</span><span class="badge">Responsive Design</span><span class="badge">Browser Only</span><span class="badge">Mock Test Mode</span></div></div>
+<div class="card"><h2>Developer / About</h2><p><strong>Developer Name: Mohammadlike</strong></p><p style="margin-top:10px;">“This website was created by Mohammadlike to help AP/TS EAMCET students practice mock tests easily and understand their performance through marks, score, and estimated rank.”</p></div>
+</div><div class="btns"><button class="primary" id="startBtn">Start Test</button></div></section>
+<section id="testSection" class="hidden"><div class="topbar"><div class="stat"><small>Question</small><strong id="questionNumber">1 / 160</strong></div><div class="stat"><small>Subject</small><strong id="subjectName">Mathematics</strong></div><div class="stat"><small>Attempted</small><strong id="attemptedCount">0</strong></div><div class="stat"><small>Timer</small><strong id="timer">03:00:00</strong></div></div>
+<div class="card"><div class="question-meta"><span id="progressText">Progress: 0%</span><span>4 Options | Single Correct Answer</span></div><div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div><div class="question-text" id="questionText"></div><div class="options" id="optionsContainer"></div><div class="btns" style="margin-top:20px;"><button class="secondary" id="prevBtn">Previous</button><button class="secondary" id="nextBtn">Next</button><button class="danger" id="submitBtn">Submit Test</button><button class="primary" id="restartBtn">Restart Test</button></div></div></section>
+<section id="resultSection" class="hidden"><div class="card"><h2>Test Result</h2><p>Your result is calculated from the exact marks you scored. The estimated rank below is generated dynamically from your marks percentage, so different scores produce different estimated rank values.</p><div class="grid result-grid"><div class="result-box"><h3>Total Questions</h3><p id="resTotal">160</p></div><div class="result-box"><h3>Attempted</h3><p id="resAttempted">0</p></div><div class="result-box"><h3>Correct Answers</h3><p id="resCorrect">0</p></div><div class="result-box"><h3>Wrong Answers</h3><p id="resWrong">0</p></div><div class="result-box score-box"><h3>Final Marks</h3><p id="resMarks">0</p></div><div class="result-box"><h3>Percentage</h3><p id="resPercent">0%</p></div><div class="result-box rank-box"><h3>Estimated Rank</h3><p id="resRank">0</p></div></div><div class="footer-note"><p><strong>Note:</strong> These are original practice questions written in an EAMCET-style pattern for learning. They are not official exam questions or a promise of actual rank. The official AP EAPCET engineering booklet states that the exam contains 160 multiple-choice questions with 80 Mathematics, 40 Physics, and 40 Chemistry questions, each carrying one mark. citeturn101642search0turn965021view0</p></div><div class="btns" style="margin-top:18px;"><button class="primary" id="goHomeBtn">Go to Home</button><button class="secondary" id="restartFromResultBtn">Restart Test</button></div></div></section>
+</div>
+<script>
+const QUESTION_BANK = [
+  {
+    "subject": "Mathematics",
+    "question": "What is the value of 1² + 1?",
+    "options": [
+      "2",
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": "2",
+    "explanation": "Use n² + n = n(n+1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the value of 2² + 2?",
+    "options": [
+      "6",
+      "2",
+      "4",
+      "4"
+    ],
+    "answer": "6",
+    "explanation": "Use n² + n = n(n+1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the value of 3² + 3?",
+    "options": [
+      "12",
+      "6",
+      "6",
+      "9"
+    ],
+    "answer": "12",
+    "explanation": "Use n² + n = n(n+1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the value of 4² + 4?",
+    "options": [
+      "20",
+      "12",
+      "8",
+      "16"
+    ],
+    "answer": "20",
+    "explanation": "Use n² + n = n(n+1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the value of 5² + 5?",
+    "options": [
+      "30",
+      "20",
+      "10",
+      "25"
+    ],
+    "answer": "30",
+    "explanation": "Use n² + n = n(n+1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the value of 6² + 6?",
+    "options": [
+      "42",
+      "30",
+      "12",
+      "36"
+    ],
+    "answer": "42",
+    "explanation": "Use n² + n = n(n+1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the value of 7² + 7?",
+    "options": [
+      "56",
+      "42",
+      "14",
+      "49"
+    ],
+    "answer": "56",
+    "explanation": "Use n² + n = n(n+1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the value of 8² + 8?",
+    "options": [
+      "72",
+      "56",
+      "16",
+      "64"
+    ],
+    "answer": "72",
+    "explanation": "Use n² + n = n(n+1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the value of 9² + 9?",
+    "options": [
+      "90",
+      "72",
+      "18",
+      "81"
+    ],
+    "answer": "90",
+    "explanation": "Use n² + n = n(n+1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the value of 10² + 10?",
+    "options": [
+      "110",
+      "90",
+      "20",
+      "100"
+    ],
+    "answer": "110",
+    "explanation": "Use n² + n = n(n+1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "If x = 1, what is the value of 2x + 3?",
+    "options": [
+      "5",
+      "-1",
+      "4",
+      "3"
+    ],
+    "answer": "5",
+    "explanation": "Substitute x and simplify."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "If x = 2, what is the value of 2x + 3?",
+    "options": [
+      "7",
+      "1",
+      "5",
+      "6"
+    ],
+    "answer": "7",
+    "explanation": "Substitute x and simplify."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "If x = 3, what is the value of 2x + 3?",
+    "options": [
+      "9",
+      "3",
+      "6",
+      "9"
+    ],
+    "answer": "9",
+    "explanation": "Substitute x and simplify."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "If x = 4, what is the value of 2x + 3?",
+    "options": [
+      "11",
+      "5",
+      "7",
+      "12"
+    ],
+    "answer": "11",
+    "explanation": "Substitute x and simplify."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "If x = 5, what is the value of 2x + 3?",
+    "options": [
+      "13",
+      "7",
+      "8",
+      "15"
+    ],
+    "answer": "13",
+    "explanation": "Substitute x and simplify."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "If x = 6, what is the value of 2x + 3?",
+    "options": [
+      "15",
+      "9",
+      "9",
+      "18"
+    ],
+    "answer": "15",
+    "explanation": "Substitute x and simplify."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "If x = 7, what is the value of 2x + 3?",
+    "options": [
+      "17",
+      "11",
+      "10",
+      "21"
+    ],
+    "answer": "17",
+    "explanation": "Substitute x and simplify."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "If x = 8, what is the value of 2x + 3?",
+    "options": [
+      "19",
+      "13",
+      "11",
+      "24"
+    ],
+    "answer": "19",
+    "explanation": "Substitute x and simplify."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "If x = 9, what is the value of 2x + 3?",
+    "options": [
+      "21",
+      "15",
+      "12",
+      "27"
+    ],
+    "answer": "21",
+    "explanation": "Substitute x and simplify."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "If x = 10, what is the value of 2x + 3?",
+    "options": [
+      "23",
+      "17",
+      "13",
+      "30"
+    ],
+    "answer": "23",
+    "explanation": "Substitute x and simplify."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the derivative of 1x² with respect to x?",
+    "options": [
+      "2x",
+      "1x",
+      "1x²",
+      "2"
+    ],
+    "answer": "2x",
+    "explanation": "d/dx(ax²)=2ax."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the derivative of 2x² with respect to x?",
+    "options": [
+      "4x",
+      "2x",
+      "2x²",
+      "4"
+    ],
+    "answer": "4x",
+    "explanation": "d/dx(ax²)=2ax."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the derivative of 3x² with respect to x?",
+    "options": [
+      "6x",
+      "3x",
+      "3x²",
+      "6"
+    ],
+    "answer": "6x",
+    "explanation": "d/dx(ax²)=2ax."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the derivative of 4x² with respect to x?",
+    "options": [
+      "8x",
+      "4x",
+      "4x²",
+      "8"
+    ],
+    "answer": "8x",
+    "explanation": "d/dx(ax²)=2ax."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the derivative of 5x² with respect to x?",
+    "options": [
+      "10x",
+      "5x",
+      "5x²",
+      "10"
+    ],
+    "answer": "10x",
+    "explanation": "d/dx(ax²)=2ax."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the derivative of 6x² with respect to x?",
+    "options": [
+      "12x",
+      "6x",
+      "6x²",
+      "12"
+    ],
+    "answer": "12x",
+    "explanation": "d/dx(ax²)=2ax."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the derivative of 7x² with respect to x?",
+    "options": [
+      "14x",
+      "7x",
+      "7x²",
+      "14"
+    ],
+    "answer": "14x",
+    "explanation": "d/dx(ax²)=2ax."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the derivative of 8x² with respect to x?",
+    "options": [
+      "16x",
+      "8x",
+      "8x²",
+      "16"
+    ],
+    "answer": "16x",
+    "explanation": "d/dx(ax²)=2ax."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the derivative of 9x² with respect to x?",
+    "options": [
+      "18x",
+      "9x",
+      "9x²",
+      "18"
+    ],
+    "answer": "18x",
+    "explanation": "d/dx(ax²)=2ax."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the derivative of 10x² with respect to x?",
+    "options": [
+      "20x",
+      "10x",
+      "10x²",
+      "20"
+    ],
+    "answer": "20x",
+    "explanation": "d/dx(ax²)=2ax."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "Evaluate ∫ 1x dx.",
+    "options": [
+      "1/2 x² + C",
+      "1x² + C",
+      "x^2 + C",
+      "1 + C"
+    ],
+    "answer": "1/2 x² + C",
+    "explanation": "∫ ax dx = a·x²/2 + C."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "Evaluate ∫ 2x dx.",
+    "options": [
+      "2/2 x² + C",
+      "2x² + C",
+      "x^3 + C",
+      "2 + C"
+    ],
+    "answer": "2/2 x² + C",
+    "explanation": "∫ ax dx = a·x²/2 + C."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "Evaluate ∫ 3x dx.",
+    "options": [
+      "3/2 x² + C",
+      "3x² + C",
+      "x^4 + C",
+      "3 + C"
+    ],
+    "answer": "3/2 x² + C",
+    "explanation": "∫ ax dx = a·x²/2 + C."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "Evaluate ∫ 4x dx.",
+    "options": [
+      "4/2 x² + C",
+      "4x² + C",
+      "x^5 + C",
+      "4 + C"
+    ],
+    "answer": "4/2 x² + C",
+    "explanation": "∫ ax dx = a·x²/2 + C."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "Evaluate ∫ 5x dx.",
+    "options": [
+      "5/2 x² + C",
+      "5x² + C",
+      "x^6 + C",
+      "5 + C"
+    ],
+    "answer": "5/2 x² + C",
+    "explanation": "∫ ax dx = a·x²/2 + C."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "Evaluate ∫ 6x dx.",
+    "options": [
+      "6/2 x² + C",
+      "6x² + C",
+      "x^7 + C",
+      "6 + C"
+    ],
+    "answer": "6/2 x² + C",
+    "explanation": "∫ ax dx = a·x²/2 + C."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "Evaluate ∫ 7x dx.",
+    "options": [
+      "7/2 x² + C",
+      "7x² + C",
+      "x^8 + C",
+      "7 + C"
+    ],
+    "answer": "7/2 x² + C",
+    "explanation": "∫ ax dx = a·x²/2 + C."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "Evaluate ∫ 8x dx.",
+    "options": [
+      "8/2 x² + C",
+      "8x² + C",
+      "x^9 + C",
+      "8 + C"
+    ],
+    "answer": "8/2 x² + C",
+    "explanation": "∫ ax dx = a·x²/2 + C."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "Evaluate ∫ 9x dx.",
+    "options": [
+      "9/2 x² + C",
+      "9x² + C",
+      "x^10 + C",
+      "9 + C"
+    ],
+    "answer": "9/2 x² + C",
+    "explanation": "∫ ax dx = a·x²/2 + C."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "Evaluate ∫ 10x dx.",
+    "options": [
+      "10/2 x² + C",
+      "10x² + C",
+      "x^11 + C",
+      "10 + C"
+    ],
+    "answer": "10/2 x² + C",
+    "explanation": "∫ ax dx = a·x²/2 + C."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "In a right triangle, if the opposite side is 1 and the hypotenuse is 2, then sin θ equals",
+    "options": [
+      "1/2",
+      "2/1",
+      "1/1",
+      "1/2"
+    ],
+    "answer": "1/2",
+    "explanation": "sin θ = opposite/hypotenuse."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "In a right triangle, if the opposite side is 2 and the hypotenuse is 3, then sin θ equals",
+    "options": [
+      "2/3",
+      "3/2",
+      "1/2",
+      "2/2"
+    ],
+    "answer": "2/3",
+    "explanation": "sin θ = opposite/hypotenuse."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "In a right triangle, if the opposite side is 3 and the hypotenuse is 4, then sin θ equals",
+    "options": [
+      "3/4",
+      "4/3",
+      "1/3",
+      "3/2"
+    ],
+    "answer": "3/4",
+    "explanation": "sin θ = opposite/hypotenuse."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "In a right triangle, if the opposite side is 4 and the hypotenuse is 5, then sin θ equals",
+    "options": [
+      "4/5",
+      "5/4",
+      "1/4",
+      "4/2"
+    ],
+    "answer": "4/5",
+    "explanation": "sin θ = opposite/hypotenuse."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "In a right triangle, if the opposite side is 5 and the hypotenuse is 6, then sin θ equals",
+    "options": [
+      "5/6",
+      "6/5",
+      "1/5",
+      "5/2"
+    ],
+    "answer": "5/6",
+    "explanation": "sin θ = opposite/hypotenuse."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "In a right triangle, if the opposite side is 6 and the hypotenuse is 7, then sin θ equals",
+    "options": [
+      "6/7",
+      "7/6",
+      "1/6",
+      "6/2"
+    ],
+    "answer": "6/7",
+    "explanation": "sin θ = opposite/hypotenuse."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "In a right triangle, if the opposite side is 7 and the hypotenuse is 8, then sin θ equals",
+    "options": [
+      "7/8",
+      "8/7",
+      "1/7",
+      "7/2"
+    ],
+    "answer": "7/8",
+    "explanation": "sin θ = opposite/hypotenuse."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "In a right triangle, if the opposite side is 8 and the hypotenuse is 9, then sin θ equals",
+    "options": [
+      "8/9",
+      "9/8",
+      "1/8",
+      "8/2"
+    ],
+    "answer": "8/9",
+    "explanation": "sin θ = opposite/hypotenuse."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "In a right triangle, if the opposite side is 9 and the hypotenuse is 10, then sin θ equals",
+    "options": [
+      "9/10",
+      "10/9",
+      "1/9",
+      "9/2"
+    ],
+    "answer": "9/10",
+    "explanation": "sin θ = opposite/hypotenuse."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "In a right triangle, if the opposite side is 10 and the hypotenuse is 11, then sin θ equals",
+    "options": [
+      "10/11",
+      "11/10",
+      "1/10",
+      "10/2"
+    ],
+    "answer": "10/11",
+    "explanation": "sin θ = opposite/hypotenuse."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the area of a circle of radius 1 units?",
+    "options": [
+      "1π",
+      "2π",
+      "1π",
+      "2π"
+    ],
+    "answer": "1π",
+    "explanation": "Area = πr²."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the area of a circle of radius 2 units?",
+    "options": [
+      "4π",
+      "4π",
+      "2π",
+      "8π"
+    ],
+    "answer": "4π",
+    "explanation": "Area = πr²."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the area of a circle of radius 3 units?",
+    "options": [
+      "9π",
+      "6π",
+      "3π",
+      "18π"
+    ],
+    "answer": "9π",
+    "explanation": "Area = πr²."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the area of a circle of radius 4 units?",
+    "options": [
+      "16π",
+      "8π",
+      "4π",
+      "32π"
+    ],
+    "answer": "16π",
+    "explanation": "Area = πr²."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the area of a circle of radius 5 units?",
+    "options": [
+      "25π",
+      "10π",
+      "5π",
+      "50π"
+    ],
+    "answer": "25π",
+    "explanation": "Area = πr²."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the area of a circle of radius 6 units?",
+    "options": [
+      "36π",
+      "12π",
+      "6π",
+      "72π"
+    ],
+    "answer": "36π",
+    "explanation": "Area = πr²."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the area of a circle of radius 7 units?",
+    "options": [
+      "49π",
+      "14π",
+      "7π",
+      "98π"
+    ],
+    "answer": "49π",
+    "explanation": "Area = πr²."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the area of a circle of radius 8 units?",
+    "options": [
+      "64π",
+      "16π",
+      "8π",
+      "128π"
+    ],
+    "answer": "64π",
+    "explanation": "Area = πr²."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the area of a circle of radius 9 units?",
+    "options": [
+      "81π",
+      "18π",
+      "9π",
+      "162π"
+    ],
+    "answer": "81π",
+    "explanation": "Area = πr²."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the area of a circle of radius 10 units?",
+    "options": [
+      "100π",
+      "20π",
+      "10π",
+      "200π"
+    ],
+    "answer": "100π",
+    "explanation": "Area = πr²."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the distance between the points (2, 3) and (3, 4)?",
+    "options": [
+      "√2",
+      "2",
+      "1",
+      "2√2"
+    ],
+    "answer": "√2",
+    "explanation": "Distance = √[(1)²+(1)²] = √2."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the distance between the points (3, 4) and (4, 5)?",
+    "options": [
+      "√2",
+      "2",
+      "1",
+      "2√2"
+    ],
+    "answer": "√2",
+    "explanation": "Distance = √[(1)²+(1)²] = √2."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the distance between the points (4, 5) and (5, 6)?",
+    "options": [
+      "√2",
+      "2",
+      "1",
+      "2√2"
+    ],
+    "answer": "√2",
+    "explanation": "Distance = √[(1)²+(1)²] = √2."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the distance between the points (5, 6) and (6, 7)?",
+    "options": [
+      "√2",
+      "2",
+      "1",
+      "2√2"
+    ],
+    "answer": "√2",
+    "explanation": "Distance = √[(1)²+(1)²] = √2."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the distance between the points (6, 7) and (7, 8)?",
+    "options": [
+      "√2",
+      "2",
+      "1",
+      "2√2"
+    ],
+    "answer": "√2",
+    "explanation": "Distance = √[(1)²+(1)²] = √2."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the distance between the points (7, 8) and (8, 9)?",
+    "options": [
+      "√2",
+      "2",
+      "1",
+      "2√2"
+    ],
+    "answer": "√2",
+    "explanation": "Distance = √[(1)²+(1)²] = √2."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the distance between the points (8, 9) and (9, 10)?",
+    "options": [
+      "√2",
+      "2",
+      "1",
+      "2√2"
+    ],
+    "answer": "√2",
+    "explanation": "Distance = √[(1)²+(1)²] = √2."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the distance between the points (9, 10) and (10, 11)?",
+    "options": [
+      "√2",
+      "2",
+      "1",
+      "2√2"
+    ],
+    "answer": "√2",
+    "explanation": "Distance = √[(1)²+(1)²] = √2."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the distance between the points (10, 11) and (11, 12)?",
+    "options": [
+      "√2",
+      "2",
+      "1",
+      "2√2"
+    ],
+    "answer": "√2",
+    "explanation": "Distance = √[(1)²+(1)²] = √2."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the distance between the points (11, 12) and (12, 13)?",
+    "options": [
+      "√2",
+      "2",
+      "1",
+      "2√2"
+    ],
+    "answer": "√2",
+    "explanation": "Distance = √[(1)²+(1)²] = √2."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "How many arrangements are possible for 3 distinct objects taken 2 at a time?",
+    "options": [
+      "6",
+      "5",
+      "9",
+      "3"
+    ],
+    "answer": "6",
+    "explanation": "nP2 = n(n−1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "How many arrangements are possible for 4 distinct objects taken 2 at a time?",
+    "options": [
+      "12",
+      "7",
+      "16",
+      "4"
+    ],
+    "answer": "12",
+    "explanation": "nP2 = n(n−1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "How many arrangements are possible for 5 distinct objects taken 2 at a time?",
+    "options": [
+      "20",
+      "9",
+      "25",
+      "5"
+    ],
+    "answer": "20",
+    "explanation": "nP2 = n(n−1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "How many arrangements are possible for 6 distinct objects taken 2 at a time?",
+    "options": [
+      "30",
+      "11",
+      "36",
+      "6"
+    ],
+    "answer": "30",
+    "explanation": "nP2 = n(n−1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "How many arrangements are possible for 7 distinct objects taken 2 at a time?",
+    "options": [
+      "42",
+      "13",
+      "49",
+      "7"
+    ],
+    "answer": "42",
+    "explanation": "nP2 = n(n−1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "How many arrangements are possible for 8 distinct objects taken 2 at a time?",
+    "options": [
+      "56",
+      "15",
+      "64",
+      "8"
+    ],
+    "answer": "56",
+    "explanation": "nP2 = n(n−1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "How many arrangements are possible for 9 distinct objects taken 2 at a time?",
+    "options": [
+      "72",
+      "17",
+      "81",
+      "9"
+    ],
+    "answer": "72",
+    "explanation": "nP2 = n(n−1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "How many arrangements are possible for 10 distinct objects taken 2 at a time?",
+    "options": [
+      "90",
+      "19",
+      "100",
+      "10"
+    ],
+    "answer": "90",
+    "explanation": "nP2 = n(n−1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "How many arrangements are possible for 11 distinct objects taken 2 at a time?",
+    "options": [
+      "110",
+      "21",
+      "121",
+      "11"
+    ],
+    "answer": "110",
+    "explanation": "nP2 = n(n−1)."
+  },
+  {
+    "subject": "Mathematics",
+    "question": "How many arrangements are possible for 12 distinct objects taken 2 at a time?",
+    "options": [
+      "132",
+      "23",
+      "144",
+      "12"
+    ],
+    "answer": "132",
+    "explanation": "nP2 = n(n−1)."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the momentum of a body of mass 2 kg moving with speed 3 m/s?",
+    "options": [
+      "6 kg·m/s",
+      "5 kg·m/s",
+      "1.5 kg·m/s",
+      "18 J"
+    ],
+    "answer": "6 kg·m/s",
+    "explanation": "Momentum p = mv."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the momentum of a body of mass 3 kg moving with speed 4 m/s?",
+    "options": [
+      "12 kg·m/s",
+      "7 kg·m/s",
+      "1.3333333333333333 kg·m/s",
+      "48 J"
+    ],
+    "answer": "12 kg·m/s",
+    "explanation": "Momentum p = mv."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the momentum of a body of mass 4 kg moving with speed 5 m/s?",
+    "options": [
+      "20 kg·m/s",
+      "9 kg·m/s",
+      "1.25 kg·m/s",
+      "100 J"
+    ],
+    "answer": "20 kg·m/s",
+    "explanation": "Momentum p = mv."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the momentum of a body of mass 5 kg moving with speed 2 m/s?",
+    "options": [
+      "10 kg·m/s",
+      "7 kg·m/s",
+      "0.4 kg·m/s",
+      "20 J"
+    ],
+    "answer": "10 kg·m/s",
+    "explanation": "Momentum p = mv."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the momentum of a body of mass 6 kg moving with speed 3 m/s?",
+    "options": [
+      "18 kg·m/s",
+      "9 kg·m/s",
+      "0.5 kg·m/s",
+      "54 J"
+    ],
+    "answer": "18 kg·m/s",
+    "explanation": "Momentum p = mv."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the momentum of a body of mass 7 kg moving with speed 4 m/s?",
+    "options": [
+      "28 kg·m/s",
+      "11 kg·m/s",
+      "0.5714285714285714 kg·m/s",
+      "112 J"
+    ],
+    "answer": "28 kg·m/s",
+    "explanation": "Momentum p = mv."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the momentum of a body of mass 8 kg moving with speed 2 m/s?",
+    "options": [
+      "16 kg·m/s",
+      "10 kg·m/s",
+      "0.25 kg·m/s",
+      "32 J"
+    ],
+    "answer": "16 kg·m/s",
+    "explanation": "Momentum p = mv."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the momentum of a body of mass 9 kg moving with speed 3 m/s?",
+    "options": [
+      "27 kg·m/s",
+      "12 kg·m/s",
+      "0.3333333333333333 kg·m/s",
+      "81 J"
+    ],
+    "answer": "27 kg·m/s",
+    "explanation": "Momentum p = mv."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the momentum of a body of mass 10 kg moving with speed 4 m/s?",
+    "options": [
+      "40 kg·m/s",
+      "14 kg·m/s",
+      "0.4 kg·m/s",
+      "160 J"
+    ],
+    "answer": "40 kg·m/s",
+    "explanation": "Momentum p = mv."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the momentum of a body of mass 12 kg moving with speed 5 m/s?",
+    "options": [
+      "60 kg·m/s",
+      "17 kg·m/s",
+      "0.4166666666666667 kg·m/s",
+      "300 J"
+    ],
+    "answer": "60 kg·m/s",
+    "explanation": "Momentum p = mv."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the kinetic energy of a 1 kg body moving at 2 m/s?",
+    "options": [
+      "2.0 J",
+      "2 J",
+      "4 J",
+      "4.0 J"
+    ],
+    "answer": "2.0 J",
+    "explanation": "K.E. = 1/2 mv²."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the kinetic energy of a 2 kg body moving at 3 m/s?",
+    "options": [
+      "9.0 J",
+      "6 J",
+      "9 J",
+      "18.0 J"
+    ],
+    "answer": "9.0 J",
+    "explanation": "K.E. = 1/2 mv²."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the kinetic energy of a 3 kg body moving at 4 m/s?",
+    "options": [
+      "24.0 J",
+      "12 J",
+      "16 J",
+      "48.0 J"
+    ],
+    "answer": "24.0 J",
+    "explanation": "K.E. = 1/2 mv²."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the kinetic energy of a 4 kg body moving at 5 m/s?",
+    "options": [
+      "50.0 J",
+      "20 J",
+      "25 J",
+      "100.0 J"
+    ],
+    "answer": "50.0 J",
+    "explanation": "K.E. = 1/2 mv²."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the kinetic energy of a 5 kg body moving at 6 m/s?",
+    "options": [
+      "90.0 J",
+      "30 J",
+      "36 J",
+      "180.0 J"
+    ],
+    "answer": "90.0 J",
+    "explanation": "K.E. = 1/2 mv²."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the kinetic energy of a 6 kg body moving at 2 m/s?",
+    "options": [
+      "12.0 J",
+      "12 J",
+      "4 J",
+      "24.0 J"
+    ],
+    "answer": "12.0 J",
+    "explanation": "K.E. = 1/2 mv²."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the kinetic energy of a 7 kg body moving at 3 m/s?",
+    "options": [
+      "31.5 J",
+      "21 J",
+      "9 J",
+      "63.0 J"
+    ],
+    "answer": "31.5 J",
+    "explanation": "K.E. = 1/2 mv²."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the kinetic energy of a 8 kg body moving at 4 m/s?",
+    "options": [
+      "64.0 J",
+      "32 J",
+      "16 J",
+      "128.0 J"
+    ],
+    "answer": "64.0 J",
+    "explanation": "K.E. = 1/2 mv²."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the kinetic energy of a 9 kg body moving at 5 m/s?",
+    "options": [
+      "112.5 J",
+      "45 J",
+      "25 J",
+      "225.0 J"
+    ],
+    "answer": "112.5 J",
+    "explanation": "K.E. = 1/2 mv²."
+  },
+  {
+    "subject": "Physics",
+    "question": "What is the kinetic energy of a 10 kg body moving at 6 m/s?",
+    "options": [
+      "180.0 J",
+      "60 J",
+      "36 J",
+      "360.0 J"
+    ],
+    "answer": "180.0 J",
+    "explanation": "K.E. = 1/2 mv²."
+  },
+  {
+    "subject": "Physics",
+    "question": "If the potential difference across a resistor is 2 V and current is 1 A, the resistance is",
+    "options": [
+      "2.0 Ω",
+      "2 Ω",
+      "0.5 Ω",
+      "3 Ω"
+    ],
+    "answer": "2.0 Ω",
+    "explanation": "Ohm's law: R = V/I."
+  },
+  {
+    "subject": "Physics",
+    "question": "If the potential difference across a resistor is 4 V and current is 2 A, the resistance is",
+    "options": [
+      "2.0 Ω",
+      "8 Ω",
+      "0.5 Ω",
+      "6 Ω"
+    ],
+    "answer": "2.0 Ω",
+    "explanation": "Ohm's law: R = V/I."
+  },
+  {
+    "subject": "Physics",
+    "question": "If the potential difference across a resistor is 6 V and current is 3 A, the resistance is",
+    "options": [
+      "2.0 Ω",
+      "18 Ω",
+      "0.5 Ω",
+      "9 Ω"
+    ],
+    "answer": "2.0 Ω",
+    "explanation": "Ohm's law: R = V/I."
+  },
+  {
+    "subject": "Physics",
+    "question": "If the potential difference across a resistor is 8 V and current is 4 A, the resistance is",
+    "options": [
+      "2.0 Ω",
+      "32 Ω",
+      "0.5 Ω",
+      "12 Ω"
+    ],
+    "answer": "2.0 Ω",
+    "explanation": "Ohm's law: R = V/I."
+  },
+  {
+    "subject": "Physics",
+    "question": "If the potential difference across a resistor is 10 V and current is 2 A, the resistance is",
+    "options": [
+      "5.0 Ω",
+      "20 Ω",
+      "0.2 Ω",
+      "12 Ω"
+    ],
+    "answer": "5.0 Ω",
+    "explanation": "Ohm's law: R = V/I."
+  },
+  {
+    "subject": "Physics",
+    "question": "If the potential difference across a resistor is 12 V and current is 3 A, the resistance is",
+    "options": [
+      "4.0 Ω",
+      "36 Ω",
+      "0.25 Ω",
+      "15 Ω"
+    ],
+    "answer": "4.0 Ω",
+    "explanation": "Ohm's law: R = V/I."
+  },
+  {
+    "subject": "Physics",
+    "question": "If the potential difference across a resistor is 15 V and current is 5 A, the resistance is",
+    "options": [
+      "3.0 Ω",
+      "75 Ω",
+      "0.3333333333333333 Ω",
+      "20 Ω"
+    ],
+    "answer": "3.0 Ω",
+    "explanation": "Ohm's law: R = V/I."
+  },
+  {
+    "subject": "Physics",
+    "question": "If the potential difference across a resistor is 18 V and current is 3 A, the resistance is",
+    "options": [
+      "6.0 Ω",
+      "54 Ω",
+      "0.16666666666666666 Ω",
+      "21 Ω"
+    ],
+    "answer": "6.0 Ω",
+    "explanation": "Ohm's law: R = V/I."
+  },
+  {
+    "subject": "Physics",
+    "question": "If the potential difference across a resistor is 20 V and current is 4 A, the resistance is",
+    "options": [
+      "5.0 Ω",
+      "80 Ω",
+      "0.2 Ω",
+      "24 Ω"
+    ],
+    "answer": "5.0 Ω",
+    "explanation": "Ohm's law: R = V/I."
+  },
+  {
+    "subject": "Physics",
+    "question": "If the potential difference across a resistor is 24 V and current is 6 A, the resistance is",
+    "options": [
+      "4.0 Ω",
+      "144 Ω",
+      "0.25 Ω",
+      "30 Ω"
+    ],
+    "answer": "4.0 Ω",
+    "explanation": "Ohm's law: R = V/I."
+  },
+  {
+    "subject": "Physics",
+    "question": "The time period of a wave with frequency 50 Hz is",
+    "options": [
+      "0.02 s",
+      "50 s",
+      "25.0 s",
+      "0.04 s"
+    ],
+    "answer": "0.02 s",
+    "explanation": "T = 1/f."
+  },
+  {
+    "subject": "Physics",
+    "question": "The time period of a wave with frequency 100 Hz is",
+    "options": [
+      "0.01 s",
+      "100 s",
+      "50.0 s",
+      "0.02 s"
+    ],
+    "answer": "0.01 s",
+    "explanation": "T = 1/f."
+  },
+  {
+    "subject": "Physics",
+    "question": "The time period of a wave with frequency 150 Hz is",
+    "options": [
+      "0.006666666666666667 s",
+      "150 s",
+      "75.0 s",
+      "0.013333333333333334 s"
+    ],
+    "answer": "0.006666666666666667 s",
+    "explanation": "T = 1/f."
+  },
+  {
+    "subject": "Physics",
+    "question": "The time period of a wave with frequency 200 Hz is",
+    "options": [
+      "0.005 s",
+      "200 s",
+      "100.0 s",
+      "0.01 s"
+    ],
+    "answer": "0.005 s",
+    "explanation": "T = 1/f."
+  },
+  {
+    "subject": "Physics",
+    "question": "The time period of a wave with frequency 250 Hz is",
+    "options": [
+      "0.004 s",
+      "250 s",
+      "125.0 s",
+      "0.008 s"
+    ],
+    "answer": "0.004 s",
+    "explanation": "T = 1/f."
+  },
+  {
+    "subject": "Physics",
+    "question": "The time period of a wave with frequency 300 Hz is",
+    "options": [
+      "0.0033333333333333335 s",
+      "300 s",
+      "150.0 s",
+      "0.006666666666666667 s"
+    ],
+    "answer": "0.0033333333333333335 s",
+    "explanation": "T = 1/f."
+  },
+  {
+    "subject": "Physics",
+    "question": "The time period of a wave with frequency 400 Hz is",
+    "options": [
+      "0.0025 s",
+      "400 s",
+      "200.0 s",
+      "0.005 s"
+    ],
+    "answer": "0.0025 s",
+    "explanation": "T = 1/f."
+  },
+  {
+    "subject": "Physics",
+    "question": "The time period of a wave with frequency 500 Hz is",
+    "options": [
+      "0.002 s",
+      "500 s",
+      "250.0 s",
+      "0.004 s"
+    ],
+    "answer": "0.002 s",
+    "explanation": "T = 1/f."
+  },
+  {
+    "subject": "Physics",
+    "question": "The time period of a wave with frequency 600 Hz is",
+    "options": [
+      "0.0016666666666666668 s",
+      "600 s",
+      "300.0 s",
+      "0.0033333333333333335 s"
+    ],
+    "answer": "0.0016666666666666668 s",
+    "explanation": "T = 1/f."
+  },
+  {
+    "subject": "Physics",
+    "question": "The time period of a wave with frequency 1000 Hz is",
+    "options": [
+      "0.001 s",
+      "1000 s",
+      "500.0 s",
+      "0.002 s"
+    ],
+    "answer": "0.001 s",
+    "explanation": "T = 1/f."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the atomic number of sodium (Na)?",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "23"
+    ],
+    "answer": "11",
+    "explanation": "Sodium has atomic number 11."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the atomic number of sodium (Na)?",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "23"
+    ],
+    "answer": "11",
+    "explanation": "Sodium has atomic number 11."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the atomic number of sodium (Na)?",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "23"
+    ],
+    "answer": "11",
+    "explanation": "Sodium has atomic number 11."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the atomic number of sodium (Na)?",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "23"
+    ],
+    "answer": "11",
+    "explanation": "Sodium has atomic number 11."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the atomic number of sodium (Na)?",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "23"
+    ],
+    "answer": "11",
+    "explanation": "Sodium has atomic number 11."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the atomic number of sodium (Na)?",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "23"
+    ],
+    "answer": "11",
+    "explanation": "Sodium has atomic number 11."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the atomic number of sodium (Na)?",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "23"
+    ],
+    "answer": "11",
+    "explanation": "Sodium has atomic number 11."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the atomic number of sodium (Na)?",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "23"
+    ],
+    "answer": "11",
+    "explanation": "Sodium has atomic number 11."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the atomic number of sodium (Na)?",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "23"
+    ],
+    "answer": "11",
+    "explanation": "Sodium has atomic number 11."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the atomic number of sodium (Na)?",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "23"
+    ],
+    "answer": "11",
+    "explanation": "Sodium has atomic number 11."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molarity of a solution containing 1 mole of solute in 1 litre of solution?",
+    "options": [
+      "1.0",
+      "1",
+      "1.0",
+      "2"
+    ],
+    "answer": "1.0",
+    "explanation": "Molarity = moles/litres."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molarity of a solution containing 2 mole of solute in 2 litre of solution?",
+    "options": [
+      "1.0",
+      "4",
+      "1.0",
+      "4"
+    ],
+    "answer": "1.0",
+    "explanation": "Molarity = moles/litres."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molarity of a solution containing 3 mole of solute in 1 litre of solution?",
+    "options": [
+      "3.0",
+      "3",
+      "0.3333333333333333",
+      "4"
+    ],
+    "answer": "3.0",
+    "explanation": "Molarity = moles/litres."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molarity of a solution containing 4 mole of solute in 2 litre of solution?",
+    "options": [
+      "2.0",
+      "8",
+      "0.5",
+      "6"
+    ],
+    "answer": "2.0",
+    "explanation": "Molarity = moles/litres."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molarity of a solution containing 5 mole of solute in 1 litre of solution?",
+    "options": [
+      "5.0",
+      "5",
+      "0.2",
+      "6"
+    ],
+    "answer": "5.0",
+    "explanation": "Molarity = moles/litres."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molarity of a solution containing 6 mole of solute in 2 litre of solution?",
+    "options": [
+      "3.0",
+      "12",
+      "0.3333333333333333",
+      "8"
+    ],
+    "answer": "3.0",
+    "explanation": "Molarity = moles/litres."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molarity of a solution containing 7 mole of solute in 1 litre of solution?",
+    "options": [
+      "7.0",
+      "7",
+      "0.14285714285714285",
+      "8"
+    ],
+    "answer": "7.0",
+    "explanation": "Molarity = moles/litres."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molarity of a solution containing 8 mole of solute in 2 litre of solution?",
+    "options": [
+      "4.0",
+      "16",
+      "0.25",
+      "10"
+    ],
+    "answer": "4.0",
+    "explanation": "Molarity = moles/litres."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molarity of a solution containing 9 mole of solute in 1 litre of solution?",
+    "options": [
+      "9.0",
+      "9",
+      "0.1111111111111111",
+      "10"
+    ],
+    "answer": "9.0",
+    "explanation": "Molarity = moles/litres."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molarity of a solution containing 10 mole of solute in 2 litre of solution?",
+    "options": [
+      "5.0",
+      "20",
+      "0.2",
+      "12"
+    ],
+    "answer": "5.0",
+    "explanation": "Molarity = moles/litres."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "A solution with pH 1 is",
+    "options": [
+      "acidic",
+      "basic",
+      "neutral",
+      "cannot be determined"
+    ],
+    "answer": "acidic",
+    "explanation": "pH < 7 acidic, pH = 7 neutral, pH > 7 basic."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "A solution with pH 2 is",
+    "options": [
+      "acidic",
+      "basic",
+      "neutral",
+      "cannot be determined"
+    ],
+    "answer": "acidic",
+    "explanation": "pH < 7 acidic, pH = 7 neutral, pH > 7 basic."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "A solution with pH 3 is",
+    "options": [
+      "acidic",
+      "basic",
+      "neutral",
+      "cannot be determined"
+    ],
+    "answer": "acidic",
+    "explanation": "pH < 7 acidic, pH = 7 neutral, pH > 7 basic."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "A solution with pH 4 is",
+    "options": [
+      "acidic",
+      "basic",
+      "neutral",
+      "cannot be determined"
+    ],
+    "answer": "acidic",
+    "explanation": "pH < 7 acidic, pH = 7 neutral, pH > 7 basic."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "A solution with pH 5 is",
+    "options": [
+      "acidic",
+      "basic",
+      "neutral",
+      "cannot be determined"
+    ],
+    "answer": "acidic",
+    "explanation": "pH < 7 acidic, pH = 7 neutral, pH > 7 basic."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "A solution with pH 6 is",
+    "options": [
+      "acidic",
+      "basic",
+      "neutral",
+      "cannot be determined"
+    ],
+    "answer": "acidic",
+    "explanation": "pH < 7 acidic, pH = 7 neutral, pH > 7 basic."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "A solution with pH 7 is",
+    "options": [
+      "neutral",
+      "basic",
+      "basic",
+      "cannot be determined"
+    ],
+    "answer": "neutral",
+    "explanation": "pH < 7 acidic, pH = 7 neutral, pH > 7 basic."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "A solution with pH 8 is",
+    "options": [
+      "basic",
+      "acidic",
+      "neutral",
+      "cannot be determined"
+    ],
+    "answer": "basic",
+    "explanation": "pH < 7 acidic, pH = 7 neutral, pH > 7 basic."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "A solution with pH 9 is",
+    "options": [
+      "basic",
+      "acidic",
+      "neutral",
+      "cannot be determined"
+    ],
+    "answer": "basic",
+    "explanation": "pH < 7 acidic, pH = 7 neutral, pH > 7 basic."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "A solution with pH 10 is",
+    "options": [
+      "basic",
+      "acidic",
+      "neutral",
+      "cannot be determined"
+    ],
+    "answer": "basic",
+    "explanation": "pH < 7 acidic, pH = 7 neutral, pH > 7 basic."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molecular mass of O₂ if atomic mass of oxygen is 1.0?",
+    "options": [
+      "2",
+      "1.0",
+      "4",
+      "4"
+    ],
+    "answer": "2",
+    "explanation": "Molecular mass of O₂ = 2 × atomic mass of O."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molecular mass of O₂ if atomic mass of oxygen is 2.0?",
+    "options": [
+      "4",
+      "2.0",
+      "8",
+      "6"
+    ],
+    "answer": "4",
+    "explanation": "Molecular mass of O₂ = 2 × atomic mass of O."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molecular mass of O₂ if atomic mass of oxygen is 3.0?",
+    "options": [
+      "6",
+      "3.0",
+      "12",
+      "8"
+    ],
+    "answer": "6",
+    "explanation": "Molecular mass of O₂ = 2 × atomic mass of O."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molecular mass of O₂ if atomic mass of oxygen is 4.0?",
+    "options": [
+      "8",
+      "4.0",
+      "16",
+      "10"
+    ],
+    "answer": "8",
+    "explanation": "Molecular mass of O₂ = 2 × atomic mass of O."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molecular mass of O₂ if atomic mass of oxygen is 5.0?",
+    "options": [
+      "10",
+      "5.0",
+      "20",
+      "12"
+    ],
+    "answer": "10",
+    "explanation": "Molecular mass of O₂ = 2 × atomic mass of O."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molecular mass of O₂ if atomic mass of oxygen is 6.0?",
+    "options": [
+      "12",
+      "6.0",
+      "24",
+      "14"
+    ],
+    "answer": "12",
+    "explanation": "Molecular mass of O₂ = 2 × atomic mass of O."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molecular mass of O₂ if atomic mass of oxygen is 7.0?",
+    "options": [
+      "14",
+      "7.0",
+      "28",
+      "16"
+    ],
+    "answer": "14",
+    "explanation": "Molecular mass of O₂ = 2 × atomic mass of O."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molecular mass of O₂ if atomic mass of oxygen is 8.0?",
+    "options": [
+      "16",
+      "8.0",
+      "32",
+      "18"
+    ],
+    "answer": "16",
+    "explanation": "Molecular mass of O₂ = 2 × atomic mass of O."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molecular mass of O₂ if atomic mass of oxygen is 9.0?",
+    "options": [
+      "18",
+      "9.0",
+      "36",
+      "20"
+    ],
+    "answer": "18",
+    "explanation": "Molecular mass of O₂ = 2 × atomic mass of O."
+  },
+  {
+    "subject": "Chemistry",
+    "question": "What is the molecular mass of O₂ if atomic mass of oxygen is 10.0?",
+    "options": [
+      "20",
+      "10.0",
+      "40",
+      "22"
+    ],
+    "answer": "20",
+    "explanation": "Molecular mass of O₂ = 2 × atomic mass of O."
+  }
+];
+const EXAM_DURATION = 3*60*60;
+const homeSection=document.getElementById('homeSection'); const testSection=document.getElementById('testSection'); const resultSection=document.getElementById('resultSection');
+const startBtn=document.getElementById('startBtn'); const prevBtn=document.getElementById('prevBtn'); const nextBtn=document.getElementById('nextBtn'); const submitBtn=document.getElementById('submitBtn'); const restartBtn=document.getElementById('restartBtn'); const goHomeBtn=document.getElementById('goHomeBtn'); const restartFromResultBtn=document.getElementById('restartFromResultBtn');
+const questionNumber=document.getElementById('questionNumber'); const subjectName=document.getElementById('subjectName'); const attemptedCount=document.getElementById('attemptedCount'); const timerEl=document.getElementById('timer'); const progressText=document.getElementById('progressText'); const progressBar=document.getElementById('progressBar'); const questionText=document.getElementById('questionText'); const optionsContainer=document.getElementById('optionsContainer');
+const resTotal=document.getElementById('resTotal'); const resAttempted=document.getElementById('resAttempted'); const resCorrect=document.getElementById('resCorrect'); const resWrong=document.getElementById('resWrong'); const resMarks=document.getElementById('resMarks'); const resPercent=document.getElementById('resPercent'); const resRank=document.getElementById('resRank');
+let questions=[]; let currentIndex=0; let answers=[]; let timerSeconds=EXAM_DURATION; let timerInterval=null;
+function shuffleArray(array){const copy=[...array]; for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [copy[i],copy[j]]=[copy[j],copy[i]];} return copy;}
+function formatTime(totalSeconds){const hrs=String(Math.floor(totalSeconds/3600)).padStart(2,'0'); const mins=String(Math.floor((totalSeconds%3600)/60)).padStart(2,'0'); const secs=String(totalSeconds%60).padStart(2,'0'); return `${hrs}:${mins}:${secs}`;}
+function calculateEstimatedRank(marks,totalMarks){const percentage=(marks/totalMarks)*100; return Math.round(1+Math.pow((100-percentage)+1,2.35)*12);}
+function getAttemptedCount(){return answers.filter(a=>a!==null).length;}
+function updateTimerDisplay(){timerEl.textContent=formatTime(timerSeconds);}
+function initializeTest(){questions=shuffleArray(QUESTION_BANK); currentIndex=0; answers=new Array(questions.length).fill(null); timerSeconds=EXAM_DURATION; if(timerInterval) clearInterval(timerInterval); updateTimerDisplay(); timerInterval=setInterval(()=>{timerSeconds--; updateTimerDisplay(); if(timerSeconds<=0){clearInterval(timerInterval); submitTest(true);}},1000); homeSection.classList.add('hidden'); resultSection.classList.add('hidden'); testSection.classList.remove('hidden'); renderQuestion();}
+function renderQuestion(){const q=questions[currentIndex]; questionNumber.textContent=`${currentIndex+1} / ${questions.length}`; subjectName.textContent=q.subject; attemptedCount.textContent=getAttemptedCount(); const progress=((currentIndex+1)/questions.length)*100; progressText.textContent=`Progress: ${progress.toFixed(1)}%`; progressBar.style.width=`${progress}%`; questionText.textContent=q.question; optionsContainer.innerHTML=''; q.options.forEach(option=>{const div=document.createElement('div'); div.className='option'; div.textContent=option; if(answers[currentIndex]===option) div.classList.add('selected'); div.addEventListener('click',()=>{answers[currentIndex]=option; renderQuestion();}); optionsContainer.appendChild(div);}); prevBtn.disabled=currentIndex===0; nextBtn.disabled=currentIndex===questions.length-1;}
+function submitTest(autoSubmitted=false){if(!autoSubmitted){const ok=confirm('Are you sure you want to submit the test?'); if(!ok) return;} clearInterval(timerInterval); let correct=0,wrong=0,attempted=0; questions.forEach((q,i)=>{if(answers[i]!==null){attempted++; if(answers[i]===q.answer) correct++; else wrong++;}}); const total=questions.length; const marks=correct; const percentage=((marks/total)*100).toFixed(2); const rank=calculateEstimatedRank(marks,total); resTotal.textContent=total; resAttempted.textContent=attempted; resCorrect.textContent=correct; resWrong.textContent=wrong; resMarks.textContent=marks; resPercent.textContent=`${percentage}%`; resRank.textContent=rank; testSection.classList.add('hidden'); resultSection.classList.remove('hidden');}
+startBtn.addEventListener('click', initializeTest); nextBtn.addEventListener('click', ()=>{if(currentIndex<questions.length-1){currentIndex++; renderQuestion();}}); prevBtn.addEventListener('click', ()=>{if(currentIndex>0){currentIndex--; renderQuestion();}}); submitBtn.addEventListener('click', ()=>submitTest(false)); restartBtn.addEventListener('click', initializeTest); restartFromResultBtn.addEventListener('click', initializeTest); goHomeBtn.addEventListener('click', ()=>{resultSection.classList.add('hidden'); testSection.classList.add('hidden'); homeSection.classList.remove('hidden');});
+</script></body></html>
